@@ -63,6 +63,7 @@ em { font-style: normal; color: var(--green); font-weight: 600; }
 .card .art { border-radius: 8px; margin-bottom: 24px; }
 .card h3 { color: var(--green-title); }
 .card p { font-size: 30px; color: var(--ink-2); margin-top: 8px; }
+.card p.src { font: 500 20px/1.4 ui-monospace, Consolas, monospace; color: var(--green); margin-top: 14px; }
 
 /* 복사할 문장 */
 .prompt { position: relative; background: var(--card); border-left: 8px solid var(--green); border-radius: 12px; padding: 28px 36px; margin-top: 24px; font-size: 30px; line-height: 1.55; box-shadow: 0 0 .5px rgba(0,0,0,.14), 0 1px 1px rgba(0,0,0,.24); }
