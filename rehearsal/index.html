@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 반 자리 뽑기</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 2.5vh 4vw;
+    background: #14213d; color: #f4f1ea;
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    display: flex; flex-direction: column; gap: 2vh;
+  }
+  h1 { margin: 0; font-size: clamp(28px, 4vw, 64px); }
+  .rule {
+    margin: 0; padding: 1.2vh 1.5vw; border-left: 6px solid #fca311;
+    background: #1d2d50; font-size: clamp(18px, 2vw, 34px); line-height: 1.5;
+  }
+  .board {
+    text-align: center; padding: 1vh; border-radius: 6px;
+    background: #2f5d50; font-size: clamp(16px, 1.6vw, 28px); letter-spacing: 0.3em;
+  }
+  .grid { display: grid; gap: 1.2vh 0.6vw; flex: 1; }
+  .seat {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 9vh; border-radius: 8px; background: #f4f1ea; color: #14213d;
+    font-size: clamp(16px, 2vw, 36px); font-weight: 700;
+  }
+  .seat.front { background: #fdf0d5; }
+  .seat.empty { background: transparent; border: 2px dashed #3d4f7a; }
+  .seat .no { font-size: 0.6em; font-weight: 400; opacity: 0.7; }
+  .seat.pair-end { margin-right: 2.5vw; }
+  .bottom { display: flex; align-items: center; gap: 2vw; flex-wrap: wrap; }
+  button {
+    padding: 1.6vh 4vw; border: 0; border-radius: 10px; cursor: pointer;
+    background: #fca311; color: #14213d; font: inherit; font-size: clamp(22px, 3vw, 48px); font-weight: 800;
+  }
+  button:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+  .legend, #status { font-size: clamp(16px, 1.6vw, 28px); }
+  .legend span { display: inline-block; width: 1em; height: 1em; vertical-align: -0.1em; border-radius: 3px; background: #fdf0d5; }
+</style>
+</head>
+<body>
+  <h1>우리 반 자리 뽑기</h1>
+  <p class="rule">
+    규칙 1. 지난번 <b>뒤 2줄</b>에 앉았던 친구는 이번에 <b>앞쪽 절반</b>에서 뽑습니다.<br>
+    규칙 2. 한 번 나온 결과는 다시 뽑지 않고 그대로 확정합니다.
+  </p>
+  <div class="board">칠 판</div>
+  <div class="grid" id="grid"></div>
+  <div class="bottom">
+    <button id="draw" type="button">자리 뽑기</button>
+    <span class="legend"><span></span> 앞쪽 절반</span>
+    <span id="status" role="status">학생 대표가 버튼을 눌러 주세요.</span>
+  </div>
+
+<script src="roster.js"></script>
+<script src="seat.js"></script>
+<script>
+  const { rows, cols, students } = ROSTER;
+  const nameOf = Object.fromEntries(students.map((s) => [s.no, s.name]));
+  const history = JSON.parse(localStorage.getItem("seatHistory") || "[]");
+  // shortcut: 배려석·짝 금지는 roster.js(시트에서 옮긴 값)에서 읽는다. 교사 설정 화면이 생기면 그쪽으로 옮긴다.
+  const settings = { fixed: ROSTER.fixed, banned: ROSTER.banned };
+  const today = new Date().toLocaleDateString("sv"); // YYYY-MM-DD (내 컴퓨터 시간 기준)
+  const last = history.filter((h) => !h.canceled).at(-1);
+  const grid = document.getElementById("grid");
+  const button = document.getElementById("draw");
+  const status = document.getElementById("status");
+  grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+  function render(seats) {
+    grid.replaceChildren(...seats.map((no, i) => {
+      const cell = document.createElement("div");
+      const col = i % cols;
+      cell.className = "seat"
+        + (i < Math.ceil(rows / 2) * cols ? " front" : "")
+        + (no === null ? " empty" : "")
+        + (col % 2 === 1 && col < cols - 1 ? " pair-end" : "");
+      if (no !== null) cell.innerHTML = `<span class="no">${no}번</span>`;
+      if (no !== null) cell.append(nameOf[no] ?? "");
+      return cell;
+    }));
+  }
+
+  function showConfirmed(date) {
+    button.hidden = true;
+    status.textContent = `${date} 결과 확정됨. 다시 뽑지 않습니다.`;
+  }
+
+  if (last && last.date === today) {
+    render(last.seats);
+    showConfirmed(today);
+  } else {
+    render(Array(rows * cols).fill(null));
+  }
+
+  button.addEventListener("click", () => {
+    const lastSeats = {};
+    if (last) last.seats.forEach((no, i) => { if (no !== null) lastSeats[no] = i; });
+    let seats;
+    try {
+      seats = drawSeats({ rows, cols, students, lastSeats, fixed: settings.fixed, banned: settings.banned });
+    } catch (e) {
+      status.textContent = e.message;
+      return;
+    }
+    history.push({ date: today, seats, canceled: false });
+    localStorage.setItem("seatHistory", JSON.stringify(history));
+    render(seats);
+    showConfirmed(today);
+  });
+</script>
+</body>
+</html>

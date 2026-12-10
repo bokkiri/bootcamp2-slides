@@ -1,0 +1,131 @@
+/* 스타벅스 기반: 크림 바탕, 그린 포인트, 진녹색 구분 장 (PRD 10절) */
+@font-face { font-family: "Pretendard"; font-weight: 400; src: url("assets/Pretendard-Regular.otf") format("opentype"); font-display: block; }
+@font-face { font-family: "Pretendard"; font-weight: 600; src: url("assets/Pretendard-SemiBold.otf") format("opentype"); font-display: block; }
+
+:root {
+  --cream: #f2f0eb;
+  --ceramic: #edebe9;
+  --card: #ffffff;
+  --green: #00754A;
+  --green-title: #006241;
+  --house: #1E3932;
+  --mint: #d4e9e2;
+  --gold: #cba258;
+  --ink: rgba(0, 0, 0, .87);
+  --ink-2: rgba(0, 0, 0, .58);
+  --line: rgba(0, 0, 0, .10);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --mono: "Consolas", "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #1a1a1a; overflow: hidden; }
+body { font-family: "Pretendard", "Malgun Gothic", sans-serif; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+
+/* 1920×1080 무대 */
+.deck { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--cream); overflow: hidden; }
+.slide { position: absolute; inset: 0; padding: 150px 120px 110px; display: flex; flex-direction: column; justify-content: safe center; opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s linear .3s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity .3s var(--ease); }
+
+/* 머리글·쪽번호 */
+.slide > header { position: absolute; left: 120px; right: 120px; top: 52px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; color: var(--ink-2); }
+.slide > header b { font-weight: 600; color: var(--green-title); background: var(--mint); padding: 6px 18px; border-radius: 50px; }
+.pageno { position: absolute; right: 120px; bottom: 44px; font: 20px var(--mono); color: var(--ink-2); }
+
+/* 타이포 */
+h1, h2, h3 { font-weight: 600; text-wrap: balance; letter-spacing: -.02em; }
+h1 { font-size: 96px; line-height: 1.12; color: var(--green-title); }
+h2 { font-size: 64px; line-height: 1.2; color: var(--green-title); }
+h3 { font-size: 38px; line-height: 1.3; }
+p, li { font-size: 34px; line-height: 1.55; }
+.lead { font-size: 38px; line-height: 1.5; color: var(--ink-2); margin-top: 28px; }
+.kicker { font-size: 28px; font-weight: 600; color: var(--green); margin-bottom: 20px; }
+.small { font-size: 26px; color: var(--ink-2); }
+em { font-style: normal; color: var(--green); font-weight: 600; }
+
+/* 그림이 주인공: 왼쪽 글 + 오른쪽 큰 그림 */
+.pic { display: grid; grid-template-columns: 1fr 1020px; gap: 64px; align-items: center; }
+.pic.flip { grid-template-columns: 1020px 1fr; }
+.art { width: 100%; aspect-ratio: 3 / 2; border-radius: 24px; background: var(--ceramic) center / cover no-repeat; overflow: hidden; }
+.art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art.empty { display: grid; place-items: center; border: 3px dashed var(--line); background: none; }
+.art.empty::after { content: attr(data-label); font-size: 26px; color: var(--ink-2); }
+
+/* 가운데 큰 그림 + 위 제목 */
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; }
+.hero .art { width: 1080px; }
+
+/* 카드 */
+.cards { display: grid; gap: 32px; margin-top: 40px; }
+.cards.c3 { grid-template-columns: repeat(3, 1fr); }
+.cards.c2 { grid-template-columns: repeat(2, 1fr); }
+.card { background: var(--card); border-radius: 12px; padding: 36px 40px; box-shadow: 0 0 .5px rgba(0,0,0,.14), 0 1px 1px rgba(0,0,0,.24); }
+.card .art { border-radius: 8px; margin-bottom: 24px; }
+.card h3 { color: var(--green-title); }
+.card p { font-size: 30px; color: var(--ink-2); margin-top: 8px; }
+
+/* 복사할 문장 */
+.prompt { position: relative; background: var(--card); border-left: 8px solid var(--green); border-radius: 12px; padding: 28px 36px; margin-top: 24px; font-size: 30px; line-height: 1.55; box-shadow: 0 0 .5px rgba(0,0,0,.14), 0 1px 1px rgba(0,0,0,.24); }
+.prompt .label { display: block; font-size: 22px; font-weight: 600; color: var(--green); margin-bottom: 8px; }
+.prompt code { font-family: var(--mono); font-size: .85em; word-break: break-all; }
+.copy { position: absolute; right: 20px; top: 20px; font: 600 22px "Pretendard", sans-serif; color: #fff; background: var(--green); border: 0; border-radius: 50px; padding: 10px 24px; cursor: pointer; transition: transform .1s; }
+.copy:active { transform: scale(.95); }
+.copy.done { background: var(--house); }
+.prompt .text { padding-right: 140px; }
+
+/* 목록 */
+.list { list-style: none; margin-top: 32px; display: grid; gap: 18px; }
+.list li { display: flex; gap: 20px; align-items: baseline; }
+.list li b { flex: none; display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: #fff; font-size: 26px; }
+
+/* 개발 6단계 지도 */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-top: 48px; }
+.steps li { background: var(--card); border-radius: 12px; padding: 28px 24px; text-align: center; }
+.steps li .n { display: block; font-size: 48px; font-weight: 600; color: var(--green); }
+.steps li .t { display: block; font-size: 34px; font-weight: 600; margin-top: 4px; }
+.steps li .s { display: block; font-size: 24px; color: var(--ink-2); margin-top: 10px; line-height: 1.4; }
+.steps li.dim { opacity: .45; }
+.steps li.now { background: var(--gold); }
+.steps li.now .n, .steps li.now .s { color: var(--house); }
+
+/* 구분 장 */
+.slide.part { background: var(--house); color: #fff; }
+.slide.part h2 { color: #fff; font-size: 88px; }
+.slide.part .kicker { color: var(--gold); }
+.slide.part .lead { color: rgba(255,255,255,.7); }
+.slide.part .steps li { background: #2b5148; color: #fff; }
+.slide.part .steps li .s { color: rgba(255,255,255,.7); }
+.slide.part .steps li.now { background: var(--gold); color: var(--house); }
+.slide.part .steps li.now .s { color: var(--house); }
+.slide.part .pageno { color: rgba(255,255,255,.5); }
+
+/* 화면 캡처 + 번호 */
+.shot { position: relative; width: 1100px; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: 0 0 .5px rgba(0,0,0,.14), 0 8px 24px rgba(0,0,0,.12); }
+.shot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.shot.empty { display: grid; place-items: center; border: 3px dashed var(--line); box-shadow: none; background: none; }
+.shot.empty::after { content: attr(data-label); font-size: 26px; color: var(--ink-2); text-align: center; padding: 40px; }
+.mark { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; background: var(--gold); color: var(--house); font-size: 30px; font-weight: 600; display: grid; place-items: center; box-shadow: 0 0 0 5px #fff; }
+.shot.empty .mark { display: none; }
+.legend { list-style: none; display: grid; gap: 22px; }
+.legend li { display: flex; gap: 18px; align-items: baseline; font-size: 32px; }
+.legend li b { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: var(--house); display: inline-grid; place-items: center; font-size: 26px; }
+.legend li span { display: block; font-size: 26px; color: var(--ink-2); }
+
+/* SKILL.md 원문 */
+.file { background: var(--card); border-radius: 12px; padding: 32px 40px; font: 24px/1.5 var(--mono); color: var(--ink); white-space: pre-wrap; box-shadow: 0 0 .5px rgba(0,0,0,.14), 0 1px 1px rgba(0,0,0,.24); }
+.file .head { color: var(--green); }
+.tab { display: inline-block; font: 600 22px var(--mono); background: var(--house); color: #fff; border-radius: 8px 8px 0 0; padding: 10px 24px; }
+
+/* PRD 표 */
+.prd { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
+.prd th, .prd td { text-align: left; padding: 18px 28px; font-size: 28px; line-height: 1.45; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prd th { width: 280px; color: var(--green-title); font-weight: 600; background: var(--mint); }
+
+/* 시연 백업 (B 키) */
+.backup { position: absolute; inset: 0; background: var(--cream); display: none; place-items: center; z-index: 5; padding: 60px; }
+.backup img { max-width: 100%; max-height: 960px; border-radius: 12px; }
+.backup.empty::after { content: "백업 캡처 없음: " attr(data-src); font-size: 30px; color: var(--ink-2); }
+.slide.show-backup .backup { display: grid; }
+
+.demo-tag { align-self: flex-start; justify-self: start; width: fit-content; display: inline-block; font-size: 24px; font-weight: 600; color: #fff; background: var(--green); border-radius: 50px; padding: 6px 20px; margin-bottom: 20px; }
+.shot.sm .mark { width: 40px; height: 40px; font-size: 22px; box-shadow: 0 0 0 4px #fff; }

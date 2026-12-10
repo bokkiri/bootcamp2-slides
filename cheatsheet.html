@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>치트시트 · 클로드 코드 2차 부트캠프</title>
+<style>
+@font-face { font-family: "Pretendard"; font-weight: 400; src: url("assets/Pretendard-Regular.otf") format("opentype"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; src: url("assets/Pretendard-SemiBold.otf") format("opentype"); }
+:root { --cream: #f2f0eb; --green: #00754A; --title: #006241; --house: #1E3932; --mint: #d4e9e2; --gold: #cba258; --ink-2: rgba(0,0,0,.58); --mono: Consolas, D2Coding, ui-monospace, monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Pretendard", "Malgun Gothic", sans-serif; background: var(--cream); color: rgba(0,0,0,.87); word-break: keep-all; line-height: 1.6; font-size: 17px; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+h1 { font-size: 28px; color: var(--title); letter-spacing: -.02em; }
+.sub { color: var(--ink-2); margin-top: 4px; }
+section { margin-top: 36px; }
+h2 { font-size: 21px; display: flex; gap: 12px; align-items: center; color: var(--house); }
+h2 .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; display: inline-grid; place-items: center; font-size: 17px; }
+p.note { color: var(--ink-2); margin: 6px 0 0 46px; }
+.prompt { position: relative; background: #fff; border-left: 6px solid var(--green); border-radius: 12px; padding: 14px 110px 14px 18px; margin: 10px 0 0 46px; box-shadow: 0 0 .5px rgba(0,0,0,.14), 0 1px 1px rgba(0,0,0,.24); }
+.prompt code { font-family: var(--mono); font-size: .9em; word-break: break-all; }
+.copy { position: absolute; right: 12px; top: 12px; font: 600 15px "Pretendard", sans-serif; color: #fff; background: var(--green); border: 0; border-radius: 50px; padding: 6px 16px; cursor: pointer; }
+.copy:active { transform: scale(.95); }
+.copy.done { background: var(--house); }
+ol.prd { margin: 10px 0 0 46px; background: var(--mint); border-radius: 12px; padding: 14px 18px 14px 40px; }
+.warn { margin-top: 40px; background: var(--house); color: #fff; border-radius: 12px; padding: 18px 22px; }
+.warn b { color: var(--gold); }
+details { margin-top: 36px; }
+summary { cursor: pointer; font-weight: 600; color: var(--title); }
+@media (max-width: 600px) { .prompt { padding: 14px 18px 56px; } .copy { top: auto; bottom: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>오늘 밤 치트시트</h1>
+  <p class="sub">위에서부터 순서대로. 괄호 부분만 내 것으로 바꿔서 붙여 넣으세요.</p>
+
+  <section>
+    <h2><span class="n">1</span>새 폴더 열기</h2>
+    <p class="note">바탕화면에 앱 이름으로 새 폴더를 만들고, Code 탭에서 그 폴더를 선택합니다. 앱 하나 = 폴더 하나.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>검증 · 카운슬</h2>
+    <div class="prompt"><button class="copy">복사</button><div class="text">/llm-council 나는 (교과/담임) 교사이고, (누가) 쓰는 (무엇) 앱을 만들려고 해. (어떤 불편)을 풀고 싶어. 만들 가치가 있는지, 더 나은 방향이 있는지 따져 줘.</div></div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>설계 · 그릴미 → PRD.md</h2>
+    <div class="prompt"><button class="copy">복사</button><div class="text">grill me: 카운슬 결과를 바탕으로 이 앱을 설계하자. 질문은 선택지로 하나씩, 추천 답도 같이. 끝나면 PRD 6항목(누가 쓰나·어떤 불편·핵심 기능 3개·화면 흐름·데이터·개인정보·안 만들 것)으로 이 폴더에 PRD.md를 만들어 줘.</div></div>
+    <ol class="prd">
+      <li>누가 쓰나</li><li>어떤 불편을 푸나</li><li>핵심 기능 3개</li><li>화면 흐름</li><li>데이터·개인정보</li><li><b>안 만들 것</b> (가장 중요)</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>만들기 · 포니테일</h2>
+    <div class="prompt"><button class="copy">복사</button><div class="text">ponytail. PRD.md 읽고 핵심 기능 ①번부터 가장 작게 만들어 줘. 다 되면 미리보기로 보여 줘.</div></div>
+    <div class="prompt"><button class="copy">복사</button><div class="text">①번 잘 돼. PRD.md 보고 다음 기능으로 넘어가 줘.</div></div>
+    <p class="note">새 대화를 열었다면: "PRD.md 읽고 지금 어디까지 됐는지 확인한 다음 이어서 만들어 줘"</p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>확인·고치기</h2>
+    <div class="prompt"><button class="copy">복사</button><div class="text">(무슨 버튼)을 누르면 (기대한 일) 대신 (실제로 일어난 일)이 돼. 고쳐 줘.</div></div>
+    <div class="prompt"><button class="copy">복사</button><div class="text">지금 어디까지 했고 뭐가 안 되는지 정리해 줘.</div></div>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span>배포</h2>
+    <div class="prompt"><button class="copy">복사</button><div class="text">1차 때처럼 이 앱을 GitHub Pages로 배포하고 주소를 알려 줘.</div></div>
+  </section>
+
+  <div class="warn"><b>개인정보</b> · 실제 학생 이름·성적·연락처는 넣지 않습니다. 시연과 테스트는 가상 데이터로.</div>
+
+  <details>
+    <summary>스킬이 없다면 (설치 문장)</summary>
+    <div class="prompt"><button class="copy">복사</button><div class="text">이 Claude 스킬을 설치해 줘. SKILL.md는 이 GitHub 저장소에 있어: <code>https://github.com/aiwithremy/claude-skills-llm-council</code></div></div>
+    <div class="prompt"><button class="copy">복사</button><div class="text">이 Claude 스킬을 설치해 줘. SKILL.md 주소는 이거야: <code>https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md</code></div></div>
+    <div class="prompt"><button class="copy">복사</button><div class="text">설치된 스킬 목록 보여줘</div></div>
+  </details>
+
+  <details>
+    <summary>더 써 볼 스킬과 MCP</summary>
+    <p class="note" style="margin-left:0">루프는 기본으로 들어 있습니다. 입력창에 <code>/loop</code> 다음에 할 일을 쓰면 끝날 때까지 스스로 반복해 진행합니다. 예: <code>/loop PRD.md의 핵심 기능 3개를 끝까지 만들어 줘</code></p>
+    <div class="prompt"><button class="copy">복사</button><div class="text">이 Claude 스킬을 설치해 줘: <code>https://github.com/heydamir/unslop</code></div></div>
+    <div class="prompt"><button class="copy">복사</button><div class="text">이 Claude 스킬을 설치해 줘: <code>https://github.com/epoko77-ai/im-not-ai</code></div></div>
+    <div class="prompt"><button class="copy">복사</button><div class="text">이 Claude 스킬 묶음을 설치해 줘: <code>https://github.com/NomaDamas/k-skill</code></div></div>
+    <p class="note" style="margin-left:0">Aside: <code>https://aside.com</code>에서 브라우저를 설치한 뒤 아래 문장.</p>
+    <div class="prompt"><button class="copy">복사</button><div class="text">Aside를 MCP 서버로 연결해 줘. 실행 명령은 <code>aside mcp</code>이고, 모든 폴더에서 쓰게 해 줘 (user 범위).</div></div>
+  </details>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
+  const text = btn.parentElement.querySelector('.text').innerText.trim();
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  btn.textContent = '복사됨'; btn.classList.add('done');
+  setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('done'); }, 1500);
+}));
+</script>
+</body>
+</html>

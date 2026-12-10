@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드 코드 2차 부트캠프: 스킬·PRD·MCP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 01 표지 -->
+<section class="slide" data-part="표지">
+  <div class="pic" style="grid-template-columns:1fr 920px">
+    <div>
+      <div class="kicker">클로드 코드 2차 부트캠프</div>
+      <h1 style="white-space:nowrap">스킬·PRD·MCP</h1>
+      <p class="lead">오늘은 설계하고 만듭니다</p>
+      <p class="small" style="margin-top:56px">천안제일고등학교 최훈석</p>
+    </div>
+    <div class="art" data-art="assets/cover.jpg" data-label="그림: cover"></div>
+  </div>
+</section>
+
+<!-- 02 1차 vs 2차 -->
+<section class="slide" data-part="여는 말">
+  <div class="hero">
+    <h2>1차는 말로 만들었고, 2차는 설계하고 만듭니다</h2>
+    <div class="art" data-art="assets/vs.jpg" data-label="그림: vs" style="width:1020px"></div>
+  </div>
+</section>
+
+<!-- 03 오늘의 용어 -->
+<section class="slide" data-part="여는 말">
+  <h2>오늘 꼭 가져갈 단어 3개</h2>
+  <div class="cards c3">
+    <div class="card"><div class="art" data-art="assets/skill.jpg" data-label="그림: skill"></div><h3>스킬 = 업무 매뉴얼</h3><p>Claude가 꺼내 읽는 작업 지침서</p></div>
+    <div class="card"><div class="art" data-art="assets/prd.jpg" data-label="그림: prd"></div><h3>PRD = 설계도</h3><p>무엇을, 누구를 위해, 어디까지</p></div>
+    <div class="card"><div class="art" data-art="assets/sample-mcp.jpg" data-label="그림: mcp"></div><h3>MCP = USB 포트</h3><p>Claude를 시트·드라이브에 연결</p></div>
+  </div>
+</section>
+
+<!-- 04 화면 전체 -->
+<section class="slide" data-part="화면 구성">
+  <div class="pic flip" style="grid-template-columns:820px 1fr">
+    <div class="shot sm" style="width:820px;aspect-ratio:1" data-capture="captures/screen-overview.png" data-label="captures/screen-overview.png&#10;Code 탭 전체 화면 캡처">
+      <span class="mark" style="--x:10%;--y:52%">1</span>
+      <span class="mark" style="--x:78.5%;--y:9.5%">2</span>
+      <span class="mark" style="--x:52%;--y:95%">3</span>
+      <span class="mark" style="--x:63%;--y:95%">4</span>
+      <span class="mark" style="--x:70%;--y:95%">5</span>
+    </div>
+    <div>
+      <h2>Code 탭 한 장 지도</h2>
+      <ul class="legend" style="margin-top:36px">
+        <li><b>1</b>세션 목록</li>
+        <li><b>2</b>폴더</li>
+        <li><b>3</b>입력창</li>
+        <li><b>4</b>모델</li>
+        <li><b>5</b>권한 모드</li>
+      </ul>
+      <p class="small" style="margin-top:36px">다른 세션 제목은 가렸습니다</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 세션·폴더 -->
+<section class="slide" data-part="화면 구성">
+  <div class="pic flip" style="grid-template-columns:680px 1fr">
+    <div class="shot" style="width:680px;aspect-ratio:937/1129" data-capture="captures/screen-folder.png" data-label="captures/screen-folder.png&#10;세션 목록과 폴더 부분">
+      <span class="mark" style="--x:22%;--y:52%">1</span>
+      <span class="mark" style="--x:51.5%;--y:11.8%">2</span>
+    </div>
+    <div>
+      <ul class="legend">
+        <li><b>1</b><div>세션 목록<span>대화 하나 = 세션 하나, 폴더별로 묶임</span></div></li>
+        <li><b>2</b><div>폴더<span>"새로 만들기"에서 고르고, 오른쪽 "환경"에서 확인</span></div></li>
+      </ul>
+      <p class="lead" style="margin-top:56px">앱 하나 = <em>폴더 하나</em><br>새 앱은 새 폴더에서</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 입력창·모델·권한 -->
+<section class="slide" data-part="화면 구성">
+  <h2 style="margin-bottom:40px">입력창과 그 아래 한 줄</h2>
+  <div class="shot" style="width:100%;aspect-ratio:1086/135" data-capture="captures/screen-input.png" data-label="captures/screen-input.png&#10;입력창·모델·권한 모드 부분">
+    <span class="mark" style="--x:55.5%;--y:30%">3</span>
+    <span class="mark" style="--x:72%;--y:76%">4</span>
+    <span class="mark" style="--x:96%;--y:76%">5</span>
+  </div>
+  <ul class="legend" style="grid-template-columns:repeat(3,1fr);margin-top:56px">
+    <li><b>3</b><div>입력창<span>한국어로 그냥 말하기</span></div></li>
+    <li><b>4</b><div>모델<span>기본값 그대로 두기</span></div></li>
+    <li><b>5</b><div>권한 모드<span>처음엔 <em>물어보고 하는 모드</em>로</span></div></li>
+  </ul>
+  <p class="lead" style="margin-top:40px">무엇을 바꾸는지 보고 허락하는 습관</p>
+</section>
+
+<!-- 07 6단계 지도 -->
+<section class="slide" data-part="개발 6단계">
+  <h2>앱은 이 순서로 만듭니다</h2>
+  <ol class="steps" data-now="0"></ol>
+  <p class="lead" style="text-align:center;margin-top:48px">오늘 새로 배우는 곳은 <em>②③④</em></p>
+</section>
+
+<!-- 08 흔히 막히는 곳 -->
+<section class="slide" data-part="개발 6단계">
+  <div class="pic">
+    <div>
+      <h2>설계 없이 바로 만들면</h2>
+      <ul class="list">
+        <li><b>1</b>기능이 계속 늘어나고</li>
+        <li><b>2</b>대화가 길어지면 처음 약속을 잊고</li>
+        <li><b>3</b>"다 됐나?"를 판단할 기준이 없습니다</li>
+      </ul>
+    </div>
+    <div class="art" data-art="assets/stuck.jpg" data-label="그림: stuck"></div>
+  </div>
+</section>
+
+<!-- 09 스킬이란 -->
+<section class="slide" data-part="스킬">
+  <div class="pic">
+    <div>
+      <h2>스킬은<br>업무 매뉴얼입니다</h2>
+      <p class="lead">폴더 안의 문서 하나<br><code style="font-family:var(--mono);font-size:.9em">SKILL.md</code></p>
+      <p class="lead">필요할 때 Claude가<br>꺼내 읽고 그대로 일합니다</p>
+    </div>
+    <div class="art" data-art="assets/skill.jpg" data-label="그림: skill"></div>
+  </div>
+</section>
+
+<!-- 10 SKILL.md 원문 -->
+<section class="slide" data-part="스킬">
+  <h2 style="margin-bottom:28px">그릴미 스킬 전체가 이게 다입니다</h2>
+  <div><span class="tab">grilling/SKILL.md</span>
+<div class="file" style="border-top-left-radius:0"><span class="head">---
+name: grilling
+description: Grill the user relentlessly about a plan, decision, or idea. ...
+---</span>
+
+Interview me relentlessly about every aspect of this until we reach a shared understanding. Walk down each branch of the decision tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
+
+Ask the questions one at a time, waiting for feedback on each question before continuing.
+
+If a fact can be found by exploring the environment, look it up rather than asking me. The decisions, though, are mine.
+
+Do not act on it until I confirm we have reached a shared understanding.</div></div>
+  <p class="lead" style="margin-top:24px">글 몇 줄로 Claude의 일하는 방식이 바뀝니다</p>
+</section>
+
+<!-- 11 스킬 3개의 자리 -->
+<section class="slide" data-part="스킬">
+  <h2>오늘의 스킬 3개, 6단계 중 어디에?</h2>
+  <div class="cards c3">
+    <div class="card"><div class="art" data-art="assets/council.jpg" data-label="그림: council"></div><h3>② 검증 · 카운슬</h3><p>조언자 5명이 아이디어를 따져 봄</p></div>
+    <div class="card"><div class="art" data-art="assets/grill.jpg" data-label="그림: grill"></div><h3>③ 설계 · 그릴미</h3><p>하나씩 물어서 PRD를 완성</p></div>
+    <div class="card"><div class="art" data-art="assets/ponytail.jpg" data-label="그림: ponytail"></div><h3>④ 만들기 · 포니테일</h3><p>가장 작게, 끝까지</p></div>
+  </div>
+</section>
+
+<!-- 12 설치 -->
+<section class="slide" data-part="다 같이 설치" data-backup="captures/backup-install.png">
+  <div class="demo-tag">지금 같이 해요 · 8분</div>
+  <h2>Code 탭에 그대로 붙여 넣으세요</h2>
+  <p class="small" style="margin-top:12px">그릴미는 이미 설치돼 있으니 두 개만</p>
+  <div class="prompt"><span class="label">카운슬 설치</span><button class="copy">복사</button><div class="text">이 Claude 스킬을 설치해 줘. SKILL.md는 이 GitHub 저장소에 있어: <code>https://github.com/aiwithremy/claude-skills-llm-council</code></div></div>
+  <div class="prompt"><span class="label">포니테일 설치</span><button class="copy">복사</button><div class="text">이 Claude 스킬을 설치해 줘. SKILL.md 주소는 이거야: <code>https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md</code></div></div>
+</section>
+
+<!-- 13 설치 확인 -->
+<section class="slide" data-part="다 같이 설치">
+  <div class="pic">
+    <div>
+      <h2>3개 다 보이나요?</h2>
+      <div class="prompt"><span class="label">확인</span><button class="copy">복사</button><div class="text">설치된 스킬 목록 보여줘</div></div>
+      <ul class="list">
+        <li><b>✓</b>grilling (그릴미)</li>
+        <li><b>✓</b>llm-council (카운슬)</li>
+        <li><b>✓</b>ponytail (포니테일)</li>
+      </ul>
+      <p class="small" style="margin-top:28px">하나라도 없으면 손 들어 주세요</p>
+    </div>
+    <div class="art" data-art="assets/install.jpg" data-label="그림: install"></div>
+  </div>
+</section>
+
+<!-- 14 구분: ② 검증 -->
+<section class="slide part" data-part="② 검증">
+  <div class="kicker">개발 6단계</div>
+  <h2>② 검증: 만들 가치가 있나?</h2>
+  <ol class="steps" data-now="2"></ol>
+</section>
+
+<!-- 15 카운슬이란 -->
+<section class="slide" data-part="② 검증 · 카운슬">
+  <div class="pic">
+    <div>
+      <h2>카운슬은<br>조언자 5명의 회의</h2>
+      <ul class="list">
+        <li><b>1</b>5명이 따로 생각하고</li>
+        <li><b>2</b>이름을 가린 채 서로 평가하고</li>
+        <li><b>3</b>의장이 하나로 정리합니다</li>
+      </ul>
+      <div class="prompt"><span class="label">부르는 법</span><button class="copy">복사</button><div class="text">/llm-council (내 아이디어)</div></div>
+      <p class="small" style="margin-top:16px">"council this:"로 시작해도 켜집니다</p>
+    </div>
+    <div class="art" data-art="assets/council.jpg" data-label="그림: council"></div>
+  </div>
+</section>
+
+<!-- 16 카운슬 결과 -->
+<section class="slide" data-part="② 검증 · 카운슬">
+  <div class="demo-tag">미리 돌려 둔 결과</div>
+  <h2 style="margin-bottom:28px">자리 배치 도우미를 카운슬에 물었더니</h2>
+  <div class="shot" style="width:1076px;aspect-ratio:1110/660;align-self:center" data-capture="captures/council-result.png" data-label="captures/council-result.png&#10;'/llm-council 학급 자리 배치 도우미' 결과 화면"></div>
+</section>
+
+<!-- 17 구분: ③ 설계 -->
+<section class="slide part" data-part="③ 설계">
+  <div class="kicker">개발 6단계</div>
+  <h2>③ 설계: 무엇을 어디까지?</h2>
+  <ol class="steps" data-now="3"></ol>
+</section>
+
+<!-- 18 PRD란 -->
+<section class="slide" data-part="③ 설계 · PRD">
+  <div class="pic">
+    <div>
+      <h2>PRD는<br>Claude와 나의 설계도</h2>
+      <ul class="list">
+        <li><b>1</b>긴 대화는 처음 약속을 잊어도</li>
+        <li><b>2</b>설계도는 새 대화에서도 남고</li>
+        <li><b>3</b>"다 됐나?"의 기준이 됩니다</li>
+      </ul>
+    </div>
+    <div class="art" data-art="assets/prd.jpg" data-label="그림: prd"></div>
+  </div>
+</section>
+
+<!-- 19 PRD 6항목 -->
+<section class="slide" data-part="③ 설계 · PRD">
+  <h2>교사용 PRD는 6칸이면 충분합니다</h2>
+  <ul class="list" style="grid-template-columns:1fr 1fr;column-gap:64px;margin-top:48px">
+    <li><b>1</b>누가 쓰나</li>
+    <li><b>4</b>화면 흐름</li>
+    <li><b>2</b>어떤 불편을 푸나</li>
+    <li><b>5</b>데이터·개인정보</li>
+    <li><b>3</b>핵심 기능 3개</li>
+    <li><b>6</b><span><em>안 만들 것</em></span></li>
+  </ul>
+  <p class="lead" style="margin-top:48px">가장 중요한 칸은 6번. 안 만들 것을 정해야 끝이 납니다</p>
+</section>
+
+<!-- 20 그릴미 시연 -->
+<section class="slide" data-part="③ 설계 · 그릴미" data-backup="captures/backup-grill.png">
+  <div class="pic" style="grid-template-columns:1fr 840px">
+    <div>
+      <div class="demo-tag">라이브 시연</div>
+      <h2>그릴미가<br>하나씩 묻습니다</h2>
+      <div class="prompt"><span class="label">그릴미 부르기</span><button class="copy">복사</button><div class="text">grill me: 학급 자리 배치 도우미를 만들려고 해. 선택지로 하나씩 묻고 추천 답도 줘. 끝나면 PRD 6항목으로 PRD.md를 만들어 줘.</div></div>
+    </div>
+    <div class="art" data-art="assets/grill.jpg" data-label="그림: grill"></div>
+  </div>
+</section>
+
+<!-- 21 예시 PRD -->
+<section class="slide" data-part="③ 설계 · PRD">
+  <h2 style="margin-bottom:28px">그렇게 나온 PRD</h2>
+  <table class="prd">
+    <tr><th>누가 쓰나</th><td>교사가 준비, 뽑기 버튼은 학생 대표. 반 전체가 TV로 봄</td></tr>
+    <tr><th>어떤 불편</th><td>매달 손으로 하는 자리 바꾸기. "왜 나만 또 뒷자리냐", 결과를 못 믿는 공정성 시비</td></tr>
+    <tr><th>핵심 기능 3개</th><td>① 규칙대로 뽑기 (배려석 고정 → 지난번 뒤 2줄은 앞쪽 절반 → 나머지 무작위, 짝 금지) ② 한 번에 공개하고 바로 확정 ③ 자리 이력</td></tr>
+    <tr><th>화면 흐름</th><td>교사 설정 → TV 대기 (규칙 한 문장) → 결과 공개 → 이력 저장</td></tr>
+    <tr><th>데이터·개인정보</th><td>명단은 Claude가 구글 시트에서 읽어 옴. 이력은 브라우저에만. 화면엔 번호·가명만</td></tr>
+    <tr><th>안 만들 것</th><td>다시 뽑기 버튼, 앱의 구글 로그인, 모둠형 배치, 실명 표시</td></tr>
+  </table>
+</section>
+
+<!-- 22 PRD.md 저장 -->
+<section class="slide" data-part="③ 설계 · PRD">
+  <div class="pic">
+    <div>
+      <h2>PRD.md를<br>앱 폴더에 두면</h2>
+      <p class="lead">새 대화를 열어도<br>한 문장으로 이어집니다</p>
+      <div class="prompt"><span class="label">새 대화의 첫 문장</span><button class="copy">복사</button><div class="text">PRD.md 읽고 핵심 기능 ①번부터 만들어 줘</div></div>
+    </div>
+    <div class="art" data-art="assets/save.jpg" data-label="그림: save"></div>
+  </div>
+</section>
+
+<!-- 23 구분: ④ 만들기 -->
+<section class="slide part" data-part="④ 만들기">
+  <div class="kicker">개발 6단계</div>
+  <h2>④ 만들기: 작게, 끝까지</h2>
+  <ol class="steps" data-now="4"></ol>
+</section>
+
+<!-- 24 포니테일이란 -->
+<section class="slide" data-part="④ 만들기 · 포니테일">
+  <div class="pic">
+    <div>
+      <h2>포니테일은<br>게으른 선배 개발자</h2>
+      <p class="lead">시키지 않은 기능은 안 붙이고<br><em>가장 작게 완성</em>합니다</p>
+      <p class="small" style="margin-top:32px">코딩을 부탁하면 알아서 쓰이고, "ponytail"이라고 부르면 확실히 켜집니다. 끄기: "normal mode"</p>
+    </div>
+    <div class="art" data-art="assets/ponytail.jpg" data-label="그림: ponytail"></div>
+  </div>
+</section>
+
+<!-- 25 포니테일 시연 -->
+<section class="slide" data-part="④ 만들기 · 포니테일" data-backup="captures/backup-ponytail.png">
+  <div class="pic" style="grid-template-columns:1fr 840px">
+    <div>
+      <div class="demo-tag">라이브 시연</div>
+      <h2>PRD로<br>첫 화면 만들기</h2>
+      <div class="prompt"><span class="label">만들기</span><button class="copy">복사</button><div class="text">ponytail. PRD.md 읽고 핵심 기능 ①번(규칙대로 뽑기)부터 가장 작게 만들어 줘. 다 되면 미리보기로 보여 줘.</div></div>
+    </div>
+    <div class="art" data-art="assets/seat.jpg" data-label="그림: seat"></div>
+  </div>
+</section>
+
+<!-- 26 MCP란 -->
+<section class="slide" data-part="MCP">
+  <div class="pic">
+    <div>
+      <h2>MCP는<br>Claude의 USB 포트</h2>
+      <p class="lead">꽂으면 Claude가<br>구글 시트·드라이브·캘린더를<br>직접 읽고 씁니다</p>
+      <p class="small" style="margin-top:32px">Claude 앱의 "커넥터"가 바로 MCP</p>
+    </div>
+    <div class="art" data-art="assets/sample-mcp.jpg" data-label="그림: mcp"></div>
+  </div>
+</section>
+
+<!-- 27 MCP 시연 -->
+<section class="slide" data-part="MCP" data-backup="captures/backup-mcp.png">
+  <div class="pic" style="grid-template-columns:1fr 840px">
+    <div>
+      <div class="demo-tag">라이브 시연</div>
+      <h2>시트의 명단으로<br>자리 배치</h2>
+      <div class="prompt"><span class="label">시트 연결</span><button class="copy">복사</button><div class="text">구글 시트 '가상 학급 명단'을 읽어서 자리 배치 도우미의 명단으로 넣어 줘.</div></div>
+      <p class="lead" style="font-size:32px">실제 학생 명단은 <em>넣지 않습니다</em></p>
+    </div>
+    <div class="art" data-art="assets/seat.jpg" data-label="그림: seat"></div>
+  </div>
+</section>
+
+<!-- 28 추천 MCP: Aside -->
+<section class="slide" data-part="MCP · 추천">
+  <div class="pic">
+    <div>
+      <div class="kicker">추천 MCP</div>
+      <h2>Aside<br>내 브라우저를 Claude에게</h2>
+      <p class="lead">로그인된 내 브라우저로<br>만든 앱을 <em>직접 눌러 보며 테스트</em></p>
+      <div class="prompt" style="font-size:28px"><span class="label">aside.com에서 설치한 뒤</span><button class="copy">복사</button><div class="text">Aside를 MCP 서버로 연결해 줘. 실행 명령은 <code>aside mcp</code>이고, 모든 폴더에서 쓰게 해 줘 (user 범위).</div></div>
+      <p class="small" style="margin-top:20px">연결한 뒤 <b>새 대화</b>를 열면 보입니다</p>
+    </div>
+    <div class="art" data-art="assets/aside.jpg" data-label="그림: aside"></div>
+  </div>
+</section>
+
+<!-- 29 더 가져갈 스킬 -->
+<section class="slide" data-part="더 가져갈 스킬">
+  <div class="pic" style="grid-template-columns:1fr 760px">
+    <div>
+      <h2>오늘 밤 더 써 볼 스킬</h2>
+      <ul class="legend" style="margin-top:36px">
+        <li><b>1</b><div>/loop (루프)<span>"다 될 때까지" 알아서 반복해서 진행 (기본 제공)</span></div></li>
+        <li><b>2</b><div>unslop<span>AI 티 나는 앱 화면 다듬기 · heydamir/unslop</span></div></li>
+        <li><b>3</b><div>한국어 휴머나이저<span>안내문·가정통신문의 AI 말투 고치기 · epoko77-ai/im-not-ai</span></div></li>
+        <li><b>4</b><div>k-skill<span>급식 식단·맞춤법 등 한국 생활 스킬 묶음 · NomaDamas/k-skill</span></div></li>
+        <li><b>5</b><div>eli5<span>큰 그림, 적은 글로 한 장 설명 · 이 슬라이드의 원칙</span></div></li>
+      </ul>
+      <p class="small" style="margin-top:28px">설치 문장은 치트시트 맨 아래에</p>
+    </div>
+    <div class="art" data-art="assets/more.jpg" data-label="그림: more"></div>
+  </div>
+</section>
+
+<!-- 30 오늘 밤 순서 -->
+<section class="slide" data-part="지금 바로 시작">
+  <div class="pic">
+    <div>
+      <h2>오늘 밤 순서</h2>
+      <ul class="list">
+        <li><b>1</b>새 폴더를 만들고 Code 탭에서 열기</li>
+        <li><b>2</b>카운슬로 아이디어 검증</li>
+        <li><b>3</b>그릴미로 PRD.md 만들기</li>
+        <li><b>4</b>"PRD.md 읽고 ①번부터 만들어 줘"</li>
+        <li><b>5</b>미리보기로 확인하고 말로 고치기</li>
+        <li><b>6</b>1차 때처럼 배포</li>
+      </ul>
+    </div>
+    <div class="art" data-art="assets/start.jpg" data-label="그림: start"></div>
+  </div>
+</section>
+
+<!-- 31 첫 프롬프트 -->
+<section class="slide" data-part="지금 바로 시작">
+  <h2>첫 문장, 지금 붙여 넣으세요</h2>
+  <div class="prompt" style="font-size:36px;margin-top:40px"><span class="label">첫 프롬프트</span><button class="copy">복사</button><div class="text">/llm-council 나는 (교과/담임) 교사이고, (누가) 쓰는 (무엇) 앱을 만들려고 해. (어떤 불편)을 풀고 싶어. 만들 가치가 있는지, 더 나은 방향이 있는지 따져 줘.</div></div>
+  <div class="cards c2" style="margin-top:48px">
+    <div class="card"><h3>치트시트</h3><p>제작 내내 옆에 띄워 두세요. 문장마다 복사 버튼</p><p style="font-family:var(--mono);font-size:26px;color:var(--green)" data-cheatsheet-url>cheatsheet.html</p></div>
+    <div class="card"><h3>막히면</h3><p>"지금 어디까지 했고 뭐가 안 되는지 정리해 줘" 하고 손 들기</p></div>
+  </div>
+</section>
+
+</main>
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const total = slides.length;
+  const pad = n => String(n).padStart(2, '0');
+
+  // 개발 6단계 지도: data-now 단계 강조 (0이면 오늘 배우는 ②③④ 강조)
+  const STEPS = [['아이디어', '들고 오셨죠'], ['검증', '카운슬'], ['설계', '그릴미 → PRD'], ['만들기', '포니테일 · MCP'], ['확인·고치기', '미리보기'], ['배포', '1차 때처럼']];
+  deck.querySelectorAll('.steps').forEach(ol => {
+    const now = +ol.dataset.now;
+    ol.innerHTML = STEPS.map(([t, s], i) => {
+      const n = i + 1;
+      const cls = now ? (n === now ? 'now' : n > now ? 'dim' : '') : (n >= 2 && n <= 4 ? 'now' : '');
+      return `<li class="${cls}"><span class="n">${n}</span><span class="t">${t}</span><span class="s">${s}</span></li>`;
+    }).join('');
+  });
+
+  slides.forEach((s, i) => {
+    if (i > 0 && !s.classList.contains('part')) {
+      const h = document.createElement('header');
+      h.innerHTML = '<span>클로드 코드 2차 부트캠프</span><b></b>';
+      h.querySelector('b').textContent = s.dataset.part || '';
+      s.prepend(h);
+    }
+    const n = document.createElement('div');
+    n.className = 'pageno';
+    n.textContent = pad(i + 1) + ' / ' + pad(total);
+    s.append(n);
+    if (s.dataset.backup) {
+      const b = document.createElement('div');
+      b.className = 'backup';
+      b.dataset.src = s.dataset.backup;
+      s.append(b);
+    }
+  });
+
+  // 그림·캡처·백업: 파일이 있으면 넣고, 없으면 빈 자리 표시
+  const load = (box, src) => {
+    const img = new Image();
+    img.alt = '';
+    img.onload = () => box.prepend(img);
+    img.onerror = () => box.classList.add('empty');
+    img.src = src;
+  };
+  deck.querySelectorAll('[data-art]').forEach(b => load(b, b.dataset.art));
+  deck.querySelectorAll('[data-capture]').forEach(b => load(b, b.dataset.capture));
+  deck.querySelectorAll('.backup').forEach(b => load(b, b.dataset.src));
+
+  // 복사 버튼
+  deck.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async e => {
+    e.stopPropagation();
+    const text = btn.parentElement.querySelector('.text').innerText.trim();
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    btn.textContent = '복사됨'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('done'); }, 1500);
+  }));
+
+  let cur = 0;
+  const show = i => {
+    cur = Math.max(0, Math.min(total - 1, i));
+    slides.forEach((s, k) => { s.classList.toggle('on', k === cur); s.classList.remove('show-backup'); });
+    history.replaceState(null, '', '#' + (cur + 1));
+  };
+  const fit = () => {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    deck.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+  };
+
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) show(cur + 1);
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) show(cur - 1);
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(total - 1);
+    else if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if (k === 'b' || k === 'B') slides[cur].classList.toggle('show-backup');
+    else return;
+    e.preventDefault();
+  });
+  addEventListener('click', e => { if (!e.target.closest('a, button, .prompt')) show(cur + (e.clientX < innerWidth * 0.3 ? -1 : 1)); });
+  // 핸드폰: 좌우로 밀어서 넘기기 (탭은 위 click이 처리)
+  let sx = null;
+  addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { show(cur + (dx < 0 ? 1 : -1)); e.preventDefault(); } });
+  addEventListener('resize', fit);
+
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>
