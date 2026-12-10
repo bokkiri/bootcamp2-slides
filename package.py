@@ -17,7 +17,8 @@ def data_uri(rel):
 
 def bundle(src, out):
     s = (root / src).read_text(encoding='utf-8')
-    s = s.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + (root / 'style.css').read_text(encoding='utf-8') + '\n</style>')
+    css = (root / 'style.css').read_text(encoding='utf-8')
+    s = re.sub(r'<link rel="stylesheet" href="style\.css(?:\?v=\d+)?">', lambda m: '<style>\n' + css + '\n</style>', s)
     # 있는 파일만 인라인. 없는 캡처는 경로 그대로 두어 빈 자리로 표시됨
     missing = []
     for rel in sorted(set(re.findall(r'(?:assets|captures)/[\w.\-]+\.(?:png|jpg|svg|otf)', s))):
