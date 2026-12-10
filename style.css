@@ -23,7 +23,7 @@ html, body { height: 100%; background: #1a1a1a; overflow: hidden; }
 body { font-family: "Pretendard", "Malgun Gothic", sans-serif; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
 
 /* 1920×1080 무대 */
-.deck { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--cream); overflow: hidden; }
+.deck { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--cream); overflow: hidden; }
 .slide { position: absolute; inset: 0; padding: 150px 120px 110px; display: flex; flex-direction: column; justify-content: safe center; opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s linear .3s; }
 .slide.on { opacity: 1; visibility: visible; transition: opacity .3s var(--ease); }
 
