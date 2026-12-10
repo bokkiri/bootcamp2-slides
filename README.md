@@ -8,7 +8,7 @@
 
 1. 받기: `gh repo clone bokkiri/bootcamp2-slides` (또는 GitHub에서 Code → Download ZIP)
 2. 슬라이드: `클로드코드_2차부트캠프.html`을 더블클릭. 그림·캡처·글꼴이 모두 들어 있어 인터넷 없이도 열립니다. 치트시트는 `치트시트_2차부트캠프.html`
-3. 시연용 스킬: 12번 슬라이드 설치 문장 그대로 (카운슬 `aiwithremy/claude-skills-llm-council`, 포니테일 `DietrichGebert/ponytail`). 그릴미 원작은 `mattpocock/skills`의 grill-me
+3. 시연용 스킬: `skills/`의 세 폴더(grilling, llm-council, ponytail)를 그 노트북의 `.claude\skills\` 안에 복사 (출처는 `skills/README.md`). 또는 12번 슬라이드 설치 문장 그대로
 4. MCP 시연: Claude 앱 설정 → 커넥터에서 Google Sheets 연결, 「가상 학급 명단」 시트가 그 계정 드라이브에 있는지 확인 (없으면 `가상_학급_명단.csv`를 올리기)
 5. Aside(28번): 보여 주기만 하면 설치 불필요. 시연하려면 aside.com에서 설치 후 28번 문장
 6. 리허설 결과: `rehearsal/`에 그릴미가 만든 `PRD.md`와 첫 화면 앱이 있습니다. 라이브가 막히면 이 폴더를 열어 이어 가기
@@ -50,5 +50,6 @@
 | `가상_학급_명단.csv` | MCP 시연용 가상 명단 30명 (구글 드라이브에 「가상 학급 명단」 시트로도 올림) |
 | `package.py` | 단일 HTML 배포본 2개 생성 |
 | `클로드코드_2차부트캠프.html`, `치트시트_2차부트캠프.html` | 배포본 (강의 당일 이것만 열면 됨) |
+| `skills/` | 시연에 쓰는 스킬 3개 사본과 출처 |
 | `rehearsal/` | 12-10 리허설 결과 (카운슬→그릴미 PRD→포니테일 첫 화면→시트 명단) |
 | `슬라이드_모아보기_*.jpg` | 31장 한눈에 보기 |
