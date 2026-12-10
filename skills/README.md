@@ -4,7 +4,7 @@
 
 | 폴더 | 원본 | 라이선스 |
 |---|---|---|
-| `grilling/` | 매트 포콕 grill-me를 바탕으로 한 것으로 보임 (https://github.com/mattpocock/skills) | 원본 저장소 MIT |
+| `grilling/` | https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md (2026-07-13 커밋 `170ad48` 판과 글자까지 같음. `grill-me`는 이 grilling을 부르는 바로가기) | MIT |
 | `llm-council/` | https://github.com/aiwithremy/claude-skills-llm-council | 원본에 라이선스 표기 없음 |
 | `ponytail/` | https://github.com/DietrichGebert/ponytail | MIT |
 

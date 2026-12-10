@@ -194,7 +194,7 @@ eli5 스킬의 원칙인 "큰 그림, 적은 글"을 모든 슬라이드에 적�
 
 | 스킬 | 출처 | 설치 문장 (초안) |
 |---|---|---|
-| 그릴미 | — | **설치하지 않음.** 선생님들 모두 이미 설치돼 있다 |
+| 그릴미 (grilling) | https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md (Matt Pocock, MIT. grill-me는 이 grilling을 부르는 바로가기) | **설치하지 않음.** 선생님들 모두 이미 설치돼 있다 |
 | 카운슬 (`/llm-council`로 부름) | https://github.com/aiwithremy/claude-skills-llm-council (Ole Lehmann 제작, Karpathy의 LLM Council 방식) | "이 Claude 스킬을 설치해 줘. SKILL.md는 이 GitHub 저장소에 있어: https://github.com/aiwithremy/claude-skills-llm-council" |
 | 포니테일 | https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md | "이 Claude 스킬을 설치해 줘. SKILL.md 주소는 이거야: https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md" |
 
